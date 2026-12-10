@@ -92,30 +92,30 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
-	<meta name="mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>
 // Phones report their new size a moment after rotating, entering full screen or
 // hiding the browser bar. Re-check the size a few times so the game always fills it.
 (function () {
-	var timers = [];
-	function refit() {
-		timers.forEach(clearTimeout);
-		timers = [60, 250, 600, 1200].map(function (ms) {
-			return setTimeout(function () { window.dispatchEvent(new Event('resize')); }, ms);
-		});
-	}
-	// Ask the browser not to clear the game's saved data when space runs low.
-	if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-	window.addEventListener('orientationchange', refit);
-	document.addEventListener('fullscreenchange', refit);
-	document.addEventListener('webkitfullscreenchange', refit);
-	if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
-	if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', refit);
+    var timers = [];
+    function refit() {
+        timers.forEach(clearTimeout);
+        timers = [60, 250, 600, 1200].map(function (ms) {
+            return setTimeout(function () { window.dispatchEvent(new Event('resize')); }, ms);
+        });
+    }
+    // Ask the browser not to clear the game's saved data when space runs low.
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    window.addEventListener('orientationchange', refit);
+    document.addEventListener('fullscreenchange', refit);
+    document.addEventListener('webkitfullscreenchange', refit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', refit);
 })();
 </script>
+
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -134,7 +134,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":49926004,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":49926900,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

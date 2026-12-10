@@ -107,6 +107,8 @@ body {
 			return setTimeout(function () { window.dispatchEvent(new Event('resize')); }, ms);
 		});
 	}
+	// Ask the browser not to clear the game's saved data when space runs low.
+	if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 	window.addEventListener('orientationchange', refit);
 	document.addEventListener('fullscreenchange', refit);
 	document.addEventListener('webkitfullscreenchange', refit);
